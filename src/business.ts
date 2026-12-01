@@ -1376,7 +1376,6 @@ export class CommandsNamespace {
     return this.client.call<T>("create_thread", {
       title: cmd.title,
       intent: `[${cmd.riskClass.toUpperCase()} | ${cmd.approvalPolicy} | limit=$${cmd.spendLimitUsd} | expectedImpact=$${cmd.expectedImpactUsd}] ${cmd.intent}\nTarget: ${cmd.target}\nAction: ${cmd.action}\nRollback: ${cmd.rollbackPlan}`,
-      metadata: { businessCommand: cmd },
     });
   }
 }
