@@ -487,6 +487,21 @@ export const MATERIALS: readonly EngineeringMaterial[] = [
   "source": "MakeItFrom, Plasticized (Flexible) Polyvinyl Chloride (PVC-P)",
   "sourceUrl": "https://www.makeitfrom.com/material-properties/Plasticized-Flexible-Polyvinyl-Chloride-PVC-P",
   "observedAt": "2026-11-03"
+ },
+ {
+  "id": "IN718",
+  "name": "Nickel alloy INCONEL 718, annealed and aged (bars, forgings, rings)",
+  "family": "nickel-alloy",
+  "designationEn": "W.Nr. 2.4668",
+  "designationUns": "UNS N07718",
+  "densityGCm3": 8.22,
+  "youngsModulusGPa": 200,
+  "yieldStrengthMPa": 1034,
+  "tensileStrengthMPa": 1276,
+  "poissonsRatio": 0.29,
+  "source": "Special Metals Corporation, INCONEL alloy 718, publication SMC-045 (2007): Table 2 (density), Table 3 (Young's modulus and Poisson's ratio at 70 °F) and the AMS 5662 and 5663 table (room temperature)",
+  "sourceUrl": "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-718.pdf",
+  "observedAt": "2026-12-01"
  }
 ];
 
