@@ -8,6 +8,15 @@
  */
 import { DEFAULT_BASE_URL, ENV, GeneratedClient, type Args } from "./generated.js";
 import { Session } from "./session.js";
+import {
+  BusinessNamespace,
+  CommandsNamespace,
+  DatasetsNamespace,
+  EconomicsNamespace,
+  ExperimentsNamespace,
+  IntelligenceNamespace,
+  TelemetryNamespace,
+} from "./business.js";
 
 export interface CommandAGIConfig {
   /** A `cagi_…` API key. Defaults to `$COMMANDAGI_API_KEY`. Its scopes decide what every call may do. */
@@ -43,6 +52,20 @@ export class CommandAGI extends GeneratedClient {
   /** @internal */ readonly apiKey: string;
   readonly threadId?: string;
   /** @internal */ readonly fetchImpl: typeof fetch;
+  /** Business & venture scorecard layer (executive view). */
+  readonly business: BusinessNamespace;
+  /** Sensor Tower + PostHog++++ market, competitor, funnel, cohort, and AI session intelligence. */
+  readonly intelligence: IntelligenceNamespace;
+  /** Provenance-tagged external & first-party datasets (`observed | derived | modeled | planned`). */
+  readonly datasets: DatasetsNamespace;
+  /** Unit economics (MRR/ARR, GMV, CAC, LTV, payback, NDR, burn multiple) and channel mix. */
+  readonly economics: EconomicsNamespace;
+  /** Business experiments evaluated in Revenue per Visitor (RPV) and annualized dollars. */
+  readonly experiments: ExperimentsNamespace;
+  /** Closed-loop bounded business commands with spend limits, risk classes, approvals, and rollback plans. */
+  readonly commands: CommandsNamespace;
+  /** Subordinated developer telemetry capture and business rollup layer. */
+  readonly telemetry: TelemetryNamespace;
   private id = 0;
 
   constructor(cfg: CommandAGIConfig = {}) {
@@ -55,6 +78,13 @@ export class CommandAGI extends GeneratedClient {
     this.fetchImpl = cfg.fetchImpl ?? (globalThis.fetch as typeof fetch);
     if (!this.fetchImpl)
       throw new Error("commandagi: no fetch implementation available (pass fetchImpl)");
+    this.business = new BusinessNamespace(this);
+    this.intelligence = new IntelligenceNamespace(this);
+    this.datasets = new DatasetsNamespace(this);
+    this.economics = new EconomicsNamespace(this);
+    this.experiments = new ExperimentsNamespace(this);
+    this.commands = new CommandsNamespace(this);
+    this.telemetry = new TelemetryNamespace(this);
   }
 
   /** Run ANY platform tool by name — the universal escape hatch. Returns its parsed JSON result. */
