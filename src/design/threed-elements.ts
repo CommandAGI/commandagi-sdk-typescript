@@ -4613,6 +4613,63 @@ export type SheetFoldFeature = {
   declaredBy?: CodeFeature;
 };
 
+/**
+ * A FORMED FEATURE pressed into a flat sheet along a line of a sketch drawn on its face: a `bead` (a rib: the sheet pushed out into a round-bottomed channel, closed at both ends, which stiffens a panel) or a `louvre` (a lanced vent: the sheet cut along the line and the half on one side pushed out into a hood, open on the line). Its section is a circular arc of chord `width` and height `depth`, the sheet's thickness kept along it; its ends are rounded. A press or a turret punch forms it while the sheet is flat, so it comes before the part's first bend, and the flat pattern carries it.
+ */
+export type SheetFormFeature = {
+  type: "sheetForm";
+  /**
+   * Bead or louvre.
+   * @default "bead"
+   */
+  kind?: SheetFormKind;
+  /**
+   * The sketch on the sheet's face whose line the form runs along; its plane's normal is the way it rises.
+   */
+  sketch: string;
+  /** The line of the sketch, by its id; the sketch's first line when omitted. */
+  line?: string;
+  /**
+   * The form's width across the line, at the face.
+   * @unit mm
+   * @exclusiveMinimum 0
+   * @default 12
+   */
+  width?: number;
+  /**
+   * How far the form stands out of the face; more than the sheet's thickness.
+   * @unit mm
+   * @exclusiveMinimum 0
+   * @default 4
+   */
+  depth?: number;
+  /**
+   * The sheet's thickness; the rules' when omitted.
+   * @unit mm
+   * @exclusiveMinimum 0
+   */
+  thickness?: number;
+  /** Rise to the other side of the sketch's plane (the sheet's other face is then the sketch's). */
+  reverse?: boolean;
+  /** A louvre's hood on the other side of the line. */
+  flip?: boolean;
+  id: string;
+  name: string;
+  suppressed?: boolean;
+  /** Populated by rebuild when this feature fails. */
+  error?: string;
+  /**
+   * THE BODY-STATE EDGE — the explicit form of what a timeline used to supply implicitly as "whatever came before".
+   */
+  consumes?: string[];
+  /**
+   * DECLARED BY A CODE PART — set only in memory, on a feature a CodeFeature's file declared when the part was opened (`app-3d-design` `model/code-parts.ts`). It holds the code feature as it is stored; a save writes that back in place of every feature it declared, so nothing a file declares is ever written.
+   */
+  declaredBy?: CodeFeature;
+};
+
+export type SheetFormKind = "bead" | "louvre";
+
 /** One gauge of a custom table. */
 export type SheetGauge = {
   /** Its name ("16", "1/16"). */
@@ -6447,6 +6504,9 @@ export type SheetHemProps = Omit<SheetHemFeature, "type" | "error" | "declaredBy
 /** `<sheetFold>`: the SheetFoldFeature fields, by the same names. */
 export type SheetFoldProps = Omit<SheetFoldFeature, "type" | "error" | "declaredBy" | "name"> & { name?: string };
 
+/** `<sheetForm>`: the SheetFormFeature fields, by the same names. */
+export type SheetFormProps = Omit<SheetFormFeature, "type" | "error" | "declaredBy" | "name"> & { name?: string };
+
 /** `<unfold>`: the UnfoldFeature fields, by the same names. */
 export type UnfoldProps = Omit<UnfoldFeature, "type" | "error" | "declaredBy" | "name"> & { name?: string };
 
@@ -6595,6 +6655,7 @@ export interface ThreeDFeatureElements {
   sheetFlange: SheetFlangeProps;
   sheetHem: SheetHemProps;
   sheetFold: SheetFoldProps;
+  sheetForm: SheetFormProps;
   unfold: UnfoldProps;
   sheetRefold: SheetRefoldProps;
   frameMember: FrameMemberProps;

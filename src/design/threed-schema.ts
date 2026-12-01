@@ -38,6 +38,7 @@ export const THREED_SCHEMA: SchemaDocument = {
   "sheetFlange": "SheetFlangeFeature",
   "sheetHem": "SheetHemFeature",
   "sheetFold": "SheetFoldFeature",
+  "sheetForm": "SheetFormFeature",
   "unfold": "UnfoldFeature",
   "sheetRefold": "SheetRefoldFeature",
   "frameMember": "FrameMemberFeature",
@@ -9280,6 +9281,99 @@ export const THREED_SCHEMA: SchemaDocument = {
    ],
    "additionalProperties": false,
    "description": "A FOLD: a flat sheet bent along a line of a sketch drawn on it; the bend's middle is on the line."
+  },
+  "SheetFormFeature": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string",
+     "const": "sheetForm"
+    },
+    "kind": {
+     "$ref": "#/$defs/SheetFormKind",
+     "description": "Bead or louvre.",
+     "default": "bead"
+    },
+    "sketch": {
+     "type": "string",
+     "description": "The sketch on the sheet's face whose line the form runs along; its plane's normal is the way it rises.",
+     "x-pick": "sketch"
+    },
+    "line": {
+     "type": "string",
+     "description": "The line of the sketch, by its id; the sketch's first line when omitted."
+    },
+    "width": {
+     "type": "number",
+     "description": "The form's width across the line, at the face.",
+     "x-unit": "mm",
+     "exclusiveMinimum": 0,
+     "default": 12
+    },
+    "depth": {
+     "type": "number",
+     "description": "How far the form stands out of the face; more than the sheet's thickness.",
+     "x-unit": "mm",
+     "exclusiveMinimum": 0,
+     "default": 4
+    },
+    "thickness": {
+     "type": "number",
+     "description": "The sheet's thickness; the rules' when omitted.",
+     "x-unit": "mm",
+     "exclusiveMinimum": 0
+    },
+    "reverse": {
+     "type": "boolean",
+     "description": "Rise to the other side of the sketch's plane (the sheet's other face is then the sketch's)."
+    },
+    "flip": {
+     "type": "boolean",
+     "description": "A louvre's hood on the other side of the line."
+    },
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "suppressed": {
+     "type": "boolean"
+    },
+    "error": {
+     "type": "string",
+     "description": "Populated by rebuild when this feature fails."
+    },
+    "consumes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "THE BODY-STATE EDGE — the explicit form of what a timeline used to supply implicitly as \"whatever came before\"."
+    },
+    "declaredBy": {
+     "$ref": "#/$defs/CodeFeature",
+     "description": "DECLARED BY A CODE PART — set only in memory, on a feature a CodeFeature's file declared when the part was opened (`app-3d-design` `model/code-parts.ts`). It holds the code feature as it is stored; a save writes that back in place of every feature it declared, so nothing a file declares is ever written."
+    }
+   },
+   "required": [
+    "type",
+    "kind",
+    "sketch",
+    "width",
+    "depth",
+    "id",
+    "name"
+   ],
+   "additionalProperties": false,
+   "description": "A FORMED FEATURE pressed into a flat sheet along a line of a sketch drawn on its face: a `bead` (a rib: the sheet pushed out into a round-bottomed channel, closed at both ends, which stiffens a panel) or a `louvre` (a lanced vent: the sheet cut along the line and the half on one side pushed out into a hood, open on the line). Its section is a circular arc of chord `width` and height `depth`, the sheet's thickness kept along it; its ends are rounded. A press or a turret punch forms it while the sheet is flat, so it comes before the part's first bend, and the flat pattern carries it."
+  },
+  "SheetFormKind": {
+   "type": "string",
+   "enum": [
+    "bead",
+    "louvre"
+   ]
   },
   "SheetGauge": {
    "type": "object",
